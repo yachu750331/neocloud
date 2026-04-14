@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoCloud AI Infrastructure War Room Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A3 landscape;
+            margin: 10mm;
+        }
+
+        html, body {
+            background-color: #020617;
+            color: #e2e8f0;
+            font-family: 'Noto Sans TC', sans-serif;
+            padding: 20px;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .container {
+            max-width: 1600px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            -webkit-print-color-adjust: exact;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #60a5fa;
+            text-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
+        }
+
+        /* ===== MAIN GRID ===== */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr 1.2fr;
+            gap: 15px;
+            flex: 1;
+        }
+
+        /* ===== COLUMN 1 ===== */
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Stock Cards Grid */
+        .stock-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stock-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            -webkit-print-color-adjust: exact;
+        }
+
+        .stock-ticker {
+            font-size: 14px;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 4px;
+        }
+
+        .stock-price {
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 2px;
+        }
+
+        .stock-change {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #22c55e;
+            margin-bottom: 4px;
+        }
+
+        .stock-mcap {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+
+        .stock-desc {
+            font-size: 10px;
+            color: #cbd5e1;
+        }
+
+        /* Contract Backlog */
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 4px;
+        }
+
+        .backlog-item {
+            margin-bottom: 8px;
+        }
+
+        .backlog-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 3px;
+        }
+
+        .backlog-bar-container {
+            background: #0f172a;
+            border-radius: 4px;
+            height: 22px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            display: flex;
+        }
+
+        .backlog-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 9px;
+            font-weight: 600;
+            white-space: nowrap;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .meta { background-color: #3b82f6; }
+        .msft { background-color: #22c55e; }
+        .aws { background-color: #f97316; }
+        .google { background-color: #ef4444; }
+        .anthropic { background-color: #a855f7; }
+        .others { background-color: #64748b; }
+
+        .backlog-total {
+            font-size: 10px;
+            color: #94a3b8;
+            margin-top: 2px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ===== COLUMN 2 ===== */
+        .mw-tracker {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 12px;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .tracker-item {
+            margin-bottom: 10px;
+        }
+
+        .tracker-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 3px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .tracker-mw {
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        .progress-bar {
+            background: #0f172a;
+            border-radius: 3px;
+            height: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 100%);
+            -webkit-print-color-adjust: exact;
+        }
+
+        /* Financial Table */
+        .financial-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        .financial-table th {
+            background: #0f172a;
+            color: #60a5fa;
+            padding: 6px 4px;
+            text-align: center;
+            border: 1px solid #334155;
+            font-weight: 600;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .financial-table td {
+            padding: 5px 4px;
+            text-align: center;
+            border: 1px solid #334155;
+            font-family: 'Courier New', monospace;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .financial-table .label-col {
+            text-align: left;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .cell-good {
+            background-color: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .cell-bad {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .cell-neutral {
+            color: #cbd5e1;
+        }
+
+        /* ===== COLUMN 3 ===== */
+        .risk-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 8px;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .risk-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .risk-signal {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .signal-low { color: #22c55e; }
+        .signal-medium { color: #eab308; }
+        .signal-medium-high { color: #f97316; }
+        .signal-high { color: #ef4444; }
+
+        .risk-ticker {
+            font-size: 11px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .risk-content {
+            font-size: 9px;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            background: #0f172a;
+            color: #60a5fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: 9px;
+            margin-bottom: 4px;
+            border: 1px solid #334155;
+            -webkit-print-color-adjust: exact;
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(249, 115, 22, 0.1) 100%);
+            border: 1px solid #dc2626;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 8px;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .alert-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #fca5a5;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .alert-item {
+            font-size: 9px;
+            color: #fed7aa;
+            margin-bottom: 3px;
+            padding-left: 8px;
+            border-left: 2px solid #dc2626;
+        }
+
+        /* Outlook Cards */
+        .outlook-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .outlook-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 8px;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .outlook-ticker {
+            font-size: 10px;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 3px;
+        }
+
+        .outlook-content {
+            font-size: 8px;
+            color: #cbd5e1;
+            line-height: 1.3;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            font-size: 9px;
+            color: #64748b;
+            padding-top: 8px;
+            border-top: 1px solid #334155;
+            -webkit-print-color-adjust: exact;
+        }
+
+        /* Print Settings */
+        @media print {
+            html, body {
+                margin: 0;
+                padding: 10mm;
+                height: auto;
+            }
+
+            .container {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-title">NeoCloud 個股戰情儀表板 | AI 基礎設施個股戰情室 | 數據截至 2026/04/10 收盤</div>
+        </div>
+
+        <!-- MAIN CONTENT GRID -->
+        <div class="main-grid">
+            <!-- ===== COLUMN 1: STOCK CARDS + CONTRACT BACKLOG ===== -->
+            <div class="column">
+                <div class="section-title">個股總覽</div>
+                <div class="stock-cards">
+                    <div class="stock-card">
+                        <div class="stock-ticker">NBIS</div>
+                        <div class="stock-price">$144.97</div>
+                        <div class="stock-change">+6.34%</div>
+                        <div class="stock-mcap">市值 $39B</div>
+                        <div class="stock-desc">AI 雲端平台</div>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-ticker">CRWV</div>
+                        <div class="stock-price">$98.50</div>
+                        <div class="stock-change">+11.5%</div>
+                        <div class="stock-mcap">市值 $43B</div>
+                        <div class="stock-desc">GPU 雲端供應商</div>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-ticker">IREN</div>
+                        <div class="stock-price">$36.80</div>
+                        <div class="stock-change">+7.9%</div>
+                        <div class="stock-mcap">市值 $8B</div>
+                        <div class="stock-desc">AI 資料中心</div>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-ticker">CIFR</div>
+                        <div class="stock-price">$13.90</div>
+                        <div class="stock-change">+4.1%</div>
+                        <div class="stock-mcap">市值 $5.2B</div>
+                        <div class="stock-desc">HPC 資料中心</div>
+                    </div>
+                </div>
+
+                <!-- Contract Backlog -->
+                <div class="section-title">合約訂單簿</div>
+
+                <div class="backlog-item">
+                    <div class="backlog-label">CRWV: $66.0B 合計</div>
+                    <div class="backlog-bar-container">
+                        <div class="backlog-segment meta" style="width: 32%;">Meta $21B</div>
+                        <div class="backlog-segment msft" style="width: 15%;">MSFT $10B</div>
+                        <div class="backlog-segment anthropic" style="width: 23%;">Anthropic</div>
+                        <div class="backlog-segment others" style="width: 30%;">Others</div>
+                    </div>
+                    <div class="backlog-total">Meta $21B | MSFT $10B | Anthropic $20B | Others $15B</div>
+                </div>
+
+                <div class="backlog-item">
+                    <div class="backlog-label">NBIS: $46.4B 合計</div>
+                    <div class="backlog-bar-container">
+                        <div class="backlog-segment meta" style="width: 58%;">Meta $27B</div>
+                        <div class="backlog-segment msft" style="width: 42%;">MSFT $19.4B</div>
+                    </div>
+                    <div class="backlog-total">Meta $27B | MSFT $19.4B</div>
+                </div>
+
+                <div class="backlog-item">
+                    <div class="backlog-label">CIFR: $9.3B 合計</div>
+                    <div class="backlog-bar-container">
+                        <div class="backlog-segment aws" style="width: 59%;">AWS $5.5B</div>
+                        <div class="backlog-segment google" style="width: 41%;">Google $3.8B</div>
+                    </div>
+                    <div class="backlog-total">AWS $5.5B | Google $3.8B</div>
+                </div>
+
+                <div class="backlog-item">
+                    <div class="backlog-label">IREN: $9.7B 合計</div>
+                    <div class="backlog-bar-container">
+                        <div class="backlog-segment msft" style="width: 100%;">MSFT $9.7B</div>
+                    </div>
+                    <div class="backlog-total">MSFT $9.7B</div>
+                </div>
+            </div>
+
+            <!-- ===== COLUMN 2: MW CAPACITY + FINANCIALS ===== -->
+            <div class="column">
+                <!-- MW Capacity Tracker -->
+                <div class="mw-tracker">
+                    <div class="section-title">資料中心容量擴建</div>
+
+                    <div class="tracker-item">
+                        <div class="tracker-label">
+                            <span>NBIS</span>
+                            <span class="tracker-mw">170 → 1,000 MW (已簽約 3,000 MW)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 17%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="tracker-item">
+                        <div class="tracker-label">
+                            <span>IREN</span>
+                            <span class="tracker-mw">310 → 1,400 MW (已簽約 2,910 MW)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 22%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="tracker-item">
+                        <div class="tracker-label">
+                            <span>CIFR</span>
+                            <span class="tracker-mw">0 → 600 MW (已簽約 900 MW)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="tracker-item">
+                        <div class="tracker-label">CRWV</div>
+                        <div style="font-size: 10px; color: #cbd5e1; margin-top: 3px;">GW 級多站點擴建進行中</div>
+                    </div>
+                </div>
+
+                <!-- Financial Comparison Table -->
+                <table class="financial-table">
+                    <thead>
+                        <tr>
+                            <th>財務指標</th>
+                            <th>NBIS</th>
+                            <th>CRWV</th>
+                            <th>IREN</th>
+                            <th>CIFR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="label-col">近12月營收 ($M)</td>
+                            <td class="cell-neutral">1,200</td>
+                            <td class="cell-neutral">4,800</td>
+                            <td class="cell-neutral">960</td>
+                            <td class="cell-neutral">224</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">營收年增</td>
+                            <td class="cell-good">300%</td>
+                            <td class="cell-good">134%</td>
+                            <td class="cell-good">355%</td>
+                            <td class="cell-neutral">48%</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">EBITDA 利潤率</td>
+                            <td class="cell-neutral">40%</td>
+                            <td class="cell-good">65%</td>
+                            <td class="cell-good">85%</td>
+                            <td class="cell-neutral">—</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">自由現金流 ($M)</td>
+                            <td class="cell-bad">—</td>
+                            <td class="cell-bad">-5,270</td>
+                            <td class="cell-bad">-800</td>
+                            <td class="cell-bad">-500</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">總債務 ($B)</td>
+                            <td class="cell-neutral">2.5</td>
+                            <td class="cell-bad">21.4</td>
+                            <td class="cell-neutral">4.0</td>
+                            <td class="cell-bad">3.46</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">現金 ($B)</td>
+                            <td class="cell-good">8.0</td>
+                            <td class="cell-neutral">4.0</td>
+                            <td class="cell-neutral">2.5</td>
+                            <td class="cell-bad">0.5</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">淨債務 ($B)</td>
+                            <td class="cell-good">-5.5</td>
+                            <td class="cell-bad">17.4</td>
+                            <td class="cell-neutral">1.5</td>
+                            <td class="cell-bad">2.96</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ===== COLUMN 3: CREDIT RISK + OUTLOOK ===== -->
+            <div class="column">
+                <!-- Credit Risk Cards -->
+                <div class="section-title">信用風險評估</div>
+
+                <div class="risk-card">
+                    <div class="risk-header">
+                        <span class="risk-signal signal-low">🟢</span>
+                        <div class="risk-ticker">NBIS</div>
+                        <div class="risk-badge">低風險</div>
+                    </div>
+                    <div class="risk-content">淨現金 $5.5B<br>穩健資本結構</div>
+                </div>
+
+                <div class="risk-card">
+                    <div class="risk-header">
+                        <span class="risk-signal signal-high">🔴</span>
+                        <div class="risk-ticker">CRWV</div>
+                        <div class="risk-badge">高風險</div>
+                    </div>
+                    <div class="risk-content">$21.4B 債務<br>槓桿 6.9x<br>2031 債券 11.5%<br>2026 需再融 $4.2B</div>
+                </div>
+
+                <div class="risk-card">
+                    <div class="risk-header">
+                        <span class="risk-signal signal-medium">🟡</span>
+                        <div class="risk-ticker">IREN</div>
+                        <div class="risk-badge">中等風險</div>
+                    </div>
+                    <div class="risk-content">可轉債結構<br>MSFT 長期契約</div>
+                </div>
+
+                <div class="risk-card">
+                    <div class="risk-header">
+                        <span class="risk-signal signal-medium-high">🟠</span>
+                        <div class="risk-ticker">CIFR</div>
+                        <div class="risk-badge">中高風險</div>
+                    </div>
+                    <div class="risk-content">負債暴增 1900%<br>HPC 尚未通電</div>
+                </div>
+
+                <!-- Alert Box -->
+                <div class="alert-box">
+                    <div class="alert-title">⚠️ 產業風險警示</div>
+                    <div class="alert-item">GPU 租賃費率下跌 50-70%，擔保品價值縮水</div>
+                    <div class="alert-item">多數 NeoCloud 仍處現金流為負</div>
+                    <div class="alert-item">客戶集中度風險（1-3 家超大規模客戶）</div>
+                    <div class="alert-item">利率上升時再融資風險加劇</div>
+                </div>
+
+                <!-- Forward Outlook -->
+                <div class="section-title">2026 展望</div>
+                <div class="outlook-cards">
+                    <div class="outlook-card">
+                        <div class="outlook-ticker">NBIS</div>
+                        <div class="outlook-content">$3.0-3.4B 營收<br>CapEx $16-20B</div>
+                    </div>
+                    <div class="outlook-card">
+                        <div class="outlook-ticker">CRWV</div>
+                        <div class="outlook-content">134% 成長<br>Rubin 2026 H2</div>
+                    </div>
+                    <div class="outlook-card">
+                        <div class="outlook-ticker">IREN</div>
+                        <div class="outlook-content">$3.4B ARR 目標<br>GPU 23K→140K</div>
+                    </div>
+                    <div class="outlook-card">
+                        <div class="outlook-ticker">CIFR</div>
+                        <div class="outlook-content">65% NTM 成長<br>Oct 2026 通電</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            非投資建議，僅供研究參考 | 大叔美股筆記
+        </div>
+    </div>
+</body>
+</html>
