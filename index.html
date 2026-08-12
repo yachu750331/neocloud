@@ -469,9 +469,9 @@ const STOCKS = [
   {
     ticker: "NBIS",
     company: "Nebius Group",
-    price: 144.97,
-    change: 6.34,
-    mcap: 39,
+    price: 233.75,
+    change: 20.97,
+    mcap: 59.9,
     sector: "AI 雲端平台",
     backlog: 46.4,
     backlogSegments: [
@@ -479,80 +479,81 @@ const STOCKS = [
       { name: "Microsoft", value: 19.4, color: "segment-msft" },
     ],
     capacityMW: {
-      current: 170,
+      current: 220,
       target: 1000,
-      contracted: 3000,
+      contracted: 5000,
     },
-    revenue: 1200,
-    revGrowth: 300,
-    ebitdaMargin: 40,
+    revenue: 1360,
+    revGrowth: 454,
+    ebitdaMargin: 41,
     fcf: null,
     debt: 2.5,
     cash: 8.0,
     netDebt: -5.5,
     riskLevel: "LOW",
     riskColor: "signal-green",
-    timeline: "2026: Deploy 830MW (Rub El Khali expansion, Microsoft EMEA)",
+    timeline: "Q2'26 財報大超預期；年底 ARR 目標 $7-9B、合約電力升至 5GW",
   },
   {
     ticker: "CRWV",
     company: "CoreWeave",
-    price: 98.50,
-    change: 11.5,
-    mcap: 43,
+    price: 107.25,
+    change: 18.74,
+    mcap: 58.5,
     sector: "GPU 雲端供應商",
-    backlog: 66,
+    backlog: 104,
     backlogSegments: [
-      { name: "Meta", value: 21, color: "segment-meta-meta" },
+      { name: "Meta", value: 35, color: "segment-meta-meta" },
       { name: "Anthropic", value: 15, color: "segment-anthropic" },
       { name: "Microsoft", value: 10, color: "segment-msft" },
     ],
     capacityMW: null,
-    gpuText: "數十萬 GPU / 多站點 GW 級擴建",
-    revenue: 4800,
-    revGrowth: 134,
-    ebitdaMargin: 65,
+    gpuText: "數十萬 GPU / 年底有效電力目標 >1.85GW",
+    revenue: 7590,
+    revGrowth: 112,
+    ebitdaMargin: 62,
     fcf: -5270,
     debt: 21.4,
     cash: 4.0,
     netDebt: 17.4,
     riskLevel: "HIGH",
     riskColor: "signal-red",
-    timeline: "H2 2026: Nvidia Rubin GPU availability",
+    timeline: "2026 營收指引 $12.4-13.2B；訂單簿 $104B + Q3 逾 $25B 新增",
   },
   {
     ticker: "IREN",
     company: "IREN Limited",
-    price: 36.80,
-    change: 7.9,
-    mcap: 8,
-    sector: "AI 資料中心",
-    backlog: 9.7,
+    price: 43.00,
+    change: 8.18,
+    mcap: 15.4,
+    sector: "AI 雲端平台",
+    backlog: 12.5,
     backlogSegments: [
       { name: "Microsoft", value: 9.7, color: "segment-msft" },
+      { name: "AI 開發商群", value: 2.8, color: "segment-anthropic" },
     ],
     capacityMW: {
-      current: 310,
-      target: 1400,
+      current: 810,
+      target: 2910,
       contracted: 2910,
     },
-    revenue: 960,
-    revGrowth: 355,
+    revenue: 757,
+    revGrowth: 105,
     ebitdaMargin: 85,
-    fcf: -800,
+    fcf: null,
     debt: 4.0,
-    cash: 2.5,
-    netDebt: 1.5,
+    cash: 7.6,
+    netDebt: -3.6,
     riskLevel: "MEDIUM",
-    riskColor: "signal-yellow",
-    timeline: "2026: Scale to 1,400MW (Israel expansion + European co-lo)",
+    riskColor: "signal-green",
+    timeline: "7/20 新簽 $2.8B、ARR 目標 >$4B（85% 已鎖定）；8/27 公布 Q2",
   },
   {
     ticker: "CIFR",
     company: "Cipher Digital",
-    price: 13.90,
-    change: 4.1,
-    mcap: 5.2,
+    price: 17.21,
+    change: 5.39,
+    mcap: 7.1,
     sector: "HPC 資料中心",
     backlog: 9.3,
     backlogSegments: [
@@ -560,20 +561,20 @@ const STOCKS = [
       { name: "Fluidstack/Google", value: 3.8, color: "segment-google" },
     ],
     capacityMW: {
-      current: 0,
+      current: 50,
       target: 600,
       contracted: 900,
     },
-    revenue: 224,
-    revGrowth: 48,
+    revenue: 191,
+    revGrowth: 20,
     ebitdaMargin: null,
     fcf: -500,
-    debt: 3.46,
-    cash: 0.5,
-    netDebt: 2.96,
+    debt: 4.3,
+    cash: 0.6,
+    netDebt: 3.7,
     riskLevel: "MEDIUM-HIGH",
     riskColor: "signal-yellow",
-    timeline: "Oct 2026: First facility energization (65MW Phase 1)",
+    timeline: "Black Pearl 提前 2 個月通電、租金入帳；新增 Apollo 900MW 選擇權",
   },
 ];
 
@@ -773,8 +774,8 @@ function RiskDashboard() {
                     <td className="val-red">~11.5%（融資成本高）</td>
                   </tr>
                   <tr>
-                    <th>2026 再融資</th>
-                    <td className="val-red">$4.2B 到期（佔債務45%）</td>
+                    <th>Q2'26 淨損 / CapEx</th>
+                    <td className="val-red">淨損 $626M；CapEx 指引 $35-39B</td>
                   </tr>
                 </tbody>
               </table>
@@ -783,13 +784,13 @@ function RiskDashboard() {
 
           {stock.riskLevel === "MEDIUM" && (
             <div className="risk-alert">
-              <strong>注意：</strong>可轉債 + MSFT 支持提供保障；須監控現金燒錄速度
+              <strong>注意：</strong>TTM 已轉盈、現金 $7.6B、客戶預付款覆蓋約 45% GPU CapEx；仍須監控大規模建設執行
             </div>
           )}
 
           {stock.riskLevel === "MEDIUM-HIGH" && (
             <div className="risk-alert">
-              <strong>注意：</strong>負債急速攀升（$173M → $3.46B）；HPC 尚未產生收入，需關注資本效率
+              <strong>注意：</strong>Black Pearl 已提前通電、租金開始入帳，惟現金僅約 $0.6B；HPC 收入剛起步，需關注資本效率
             </div>
           )}
 
@@ -836,8 +837,8 @@ function ForwardOutlook() {
                 <div><strong>$3.0–3.4B</strong></div>
               </div>
               <div className="guidance-item">
-                <div className="label">資本支出計畫</div>
-                <div><strong>$16–20B</strong>（擴張）</div>
+                <div className="label">年底 ARR 目標 / CapEx</div>
+                <div><strong>ARR $7–9B</strong>｜CapEx $20–25B</div>
               </div>
             </div>
           )}
@@ -845,12 +846,12 @@ function ForwardOutlook() {
           {stock.ticker === "CRWV" && (
             <div className="guidance-grid">
               <div className="guidance-item">
-                <div className="label">成長軌跡</div>
-                <div><strong>134%+ 年增</strong></div>
+                <div className="label">2026E 營收</div>
+                <div><strong>$12.4–13.2B</strong></div>
               </div>
               <div className="guidance-item">
                 <div className="label">關鍵催化劑</div>
-                <div><strong>Nvidia Rubin H2 2026</strong></div>
+                <div><strong>訂單簿 $104B｜電力 >1.85GW</strong></div>
               </div>
             </div>
           )}
@@ -859,11 +860,11 @@ function ForwardOutlook() {
             <div className="guidance-grid">
               <div className="guidance-item">
                 <div className="label">ARR 目標</div>
-                <div><strong>$3.4B</strong>（2027 年起）</div>
+                <div><strong>&gt;$4B</strong>（85% 已鎖定）</div>
               </div>
               <div className="guidance-item">
                 <div className="label">GPU 規模</div>
-                <div><strong>23K → 140K</strong> GPUs</div>
+                <div><strong>23K → 140K+</strong> GPUs</div>
               </div>
             </div>
           )}
@@ -871,12 +872,12 @@ function ForwardOutlook() {
           {stock.ticker === "CIFR" && (
             <div className="guidance-grid">
               <div className="guidance-item">
-                <div className="label">未來12月營收成長</div>
-                <div><strong>65%</strong></div>
+                <div className="label">開發管線</div>
+                <div><strong>$11.4B</strong></div>
               </div>
               <div className="guidance-item">
                 <div className="label">關鍵里程碑</div>
-                <div><strong>2026 年10月</strong>通電目標</div>
+                <div><strong>Black Pearl 提前通電</strong>（8月）</div>
               </div>
             </div>
           )}
@@ -893,7 +894,7 @@ function Dashboard() {
       <div className="header">
         <h1>NeoCloud 個股戰情儀表板</h1>
         <div className="subtitle">AI 基礎設施個股戰情室</div>
-        <div className="timestamp">數據截至 2026-04-10 收盤</div>
+        <div className="timestamp">數據截至 2026-08-12 盤中（Q2 財報季）</div>
       </div>
 
       {/* Section 1: Stock Overview */}
@@ -922,22 +923,22 @@ function Dashboard() {
           <tbody>
             <tr>
               <th>近12月營收 ($M)</th>
-              <td>1,200</td>
-              <td>4,800</td>
-              <td>960</td>
-              <td>224</td>
+              <td>1,360</td>
+              <td>7,590</td>
+              <td>757</td>
+              <td>191</td>
             </tr>
             <tr>
               <th>營收年增率</th>
-              <td className="val-green">300%</td>
-              <td className="val-green">134%</td>
-              <td className="val-green">355%</td>
-              <td className="val-yellow">48%</td>
+              <td className="val-green">454%</td>
+              <td className="val-green">112%</td>
+              <td className="val-green">105%</td>
+              <td className="val-yellow">20%</td>
             </tr>
             <tr>
               <th>EBITDA 利潤率</th>
-              <td>40%</td>
-              <td>65%</td>
+              <td>41%</td>
+              <td>62%</td>
               <td>85%</td>
               <td>—</td>
             </tr>
@@ -945,7 +946,7 @@ function Dashboard() {
               <th>自由現金流 ($M)</th>
               <td className="val-red">—</td>
               <td className="val-red">-5,270</td>
-              <td className="val-red">-800</td>
+              <td className="val-yellow">—</td>
               <td className="val-red">-500</td>
             </tr>
             <tr>
@@ -953,21 +954,21 @@ function Dashboard() {
               <td className="val-green">2.5</td>
               <td className="val-red">21.4</td>
               <td className="val-yellow">4.0</td>
-              <td className="val-yellow">3.46</td>
+              <td className="val-yellow">4.3</td>
             </tr>
             <tr>
               <th>現金 ($B)</th>
               <td>8.0</td>
               <td>4.0</td>
-              <td>2.5</td>
-              <td>0.5</td>
+              <td>7.6</td>
+              <td>0.6</td>
             </tr>
             <tr>
               <th>淨債務 ($B)</th>
               <td className="val-green">-5.5（現金）</td>
               <td className="val-red">17.4</td>
-              <td className="val-yellow">1.5</td>
-              <td className="val-red">2.96</td>
+              <td className="val-green">-3.6（現金）</td>
+              <td className="val-red">3.7</td>
             </tr>
           </tbody>
         </table>
@@ -985,7 +986,7 @@ function Dashboard() {
 
       {/* Footer */}
       <div style={{ marginTop: 48, paddingTop: 24, borderTop: "1px solid #1e293b", fontSize: 11, color: "#64748b", textAlign: "center", fontFamily: "'JetBrains Mono', monospace" }}>
-        <p>NeoCloud 股票智能 | 截至 2026 年 4 月 10 日的實時市場條件</p>
+        <p>NeoCloud 股票智能 | 截至 2026 年 8 月 12 日的實時市場條件</p>
         <p style={{ marginTop: 8 }}>風險指標反映業界動態：GPU 供過於求、自由現金流燒錄、槓桿壓力。監控再融資時間窗口。</p>
       </div>
     </div>
